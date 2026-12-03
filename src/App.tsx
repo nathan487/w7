@@ -9,7 +9,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
-import TodoPage from './pages/TodoPages';
+import TodoPage from './pages/TodoPage';
 
 export default function App() {
   return (
