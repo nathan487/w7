@@ -9,7 +9,7 @@
  * 组件树里没有任何 DOM 查询 / DOM 修改 API（任务 2 的源码级自查会验证）。
  */
 import { createRoot } from 'react-dom/client';
-import TodoApp from './components/TodoApp';
+import App from './App';
 import { ThemeProvider } from './ThemeContext';
 import './style.css';
 
@@ -17,8 +17,9 @@ const container = document.getElementById('root');
 if (container === null) throw new Error('index.html 缺少 #root 挂载点');
 
 // ThemeProvider 放在最上层：整棵组件树都是它的消费者子树（课件 S33）。
+// W13：ThemeProvider 仍在最上层，Router 在它内部的 App 里 —— 切页时 Provider 不卸载，主题跨页保持。
 createRoot(container).render(
   <ThemeProvider>
-    <TodoApp />
+    <App />
   </ThemeProvider>,
 );
