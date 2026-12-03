@@ -15,7 +15,8 @@
     "format:check": "prettier --check src/ tests/ index.html vite.config.ts vitest.config.ts scripts/",
     "verify:ui": "node scripts/ui-verify.mjs",
     "verify:w12": "node scripts/w12-verify.mjs",
-    "audit:dom": "node scripts/source-audit.mjs"
+    "audit:dom": "node scripts/source-audit.mjs",
+    "verify:w13": "node scripts/w13-verify.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
