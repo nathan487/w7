@@ -18,7 +18,8 @@ export default function HomePage() {
         <p className="page__eyebrow">TODO · V4.0 RC</p>
         <h1>从单页组件，到多页工程</h1>
         <p className="page__lead">
-          这一版把 Todo 搬进了独立路由，补上生产构建与预览流程。原有待办、筛选、搜索和主题切换全部保留。
+          这一版把 Todo
+          搬进了独立路由，补上生产构建与预览流程。原有待办、筛选、搜索和主题切换全部保留。
         </p>
         <div className="page__actions">
           <Link to="/todos" className="page__primary">

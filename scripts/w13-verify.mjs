@@ -102,11 +102,15 @@ try {
   await settle();
   const home = await pageInfo(page);
   check(home.path === '/' && home.h1.includes('多页'), '① / 首页正常', home.h1);
-  check(home.navActive.includes('首页'), 'NavLink 首页显示当前状态', JSON.stringify(home.navActive));
+  check(
+    home.navActive.includes('首页'),
+    'NavLink 首页显示当前状态',
+    JSON.stringify(home.navActive),
+  );
   await page.screenshot({ path: resolve(OUT, 'w13_01_home.png') });
 
   // ② NavLink 点进 Todo（不整页刷新：用注入标记判断）
-  await page.evaluate(() => window.__spaMarker = 'alive');
+  await page.evaluate(() => (window.__spaMarker = 'alive'));
   await page.click('.site-nav__link[href="/todos"]');
   await settle();
   const todos = await pageInfo(page);
@@ -163,7 +167,11 @@ try {
   await page.goto(BASE + 'no-such-page', { waitUntil: 'networkidle0' });
   await settle();
   const nf = await pageInfo(page);
-  check(nf.path === '/no-such-page' && nf.eyebrow.includes('404'), '③ 未知路径进入 404 兜底页', nf.eyebrow);
+  check(
+    nf.path === '/no-such-page' && nf.eyebrow.includes('404'),
+    '③ 未知路径进入 404 兜底页',
+    nf.eyebrow,
+  );
   await page.screenshot({ path: resolve(OUT, 'w13_03_notfound.png') });
 
   say('');
