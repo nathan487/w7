@@ -68,12 +68,15 @@ export default function TodoApp() {
     setTodos((prev) => removeTodoState(prev, id));
   }, []);
 
-  const handleEdit = useCallback((id: number) => {
-    const current = todos.find((todo) => todo.id === id);
-    const next = window.prompt('修改任务', current !== undefined ? current.text : '');
-    if (next === null) return; // 点取消：不改 State
-    setTodos((prev) => updateTodoState(prev, id, next));
-  }, [todos]);
+  const handleEdit = useCallback(
+    (id: number) => {
+      const current = todos.find((todo) => todo.id === id);
+      const next = window.prompt('修改任务', current !== undefined ? current.text : '');
+      if (next === null) return; // 点取消：不改 State
+      setTodos((prev) => updateTodoState(prev, id, next));
+    },
+    [todos],
+  );
 
   // 功能点 2：拖拽重排走不可变纯函数，函数式更新保证拿到上一步结果
   const handleReorder = useCallback((fromId: number, toId: number) => {
