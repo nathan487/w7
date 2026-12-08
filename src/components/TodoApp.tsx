@@ -4,7 +4,7 @@
  * UI = f(Props, State)：本组件没有一句 DOM 操作，只描述「这个状态下界面该长什么样」。
  * 数据向下：todos / filter 交给子组件；事件向上：子组件调用 onAdd / onToggle 等回调。
  */
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createInitialTodos, saveTodos } from '../persistence';
 import { useTheme } from '../ThemeContext';
 import { reorderTodos } from '../reorder';
@@ -54,34 +54,39 @@ export default function TodoApp() {
   }, [todos]);
 
   /** 一律函数式更新：prev 是更新队列里的上一步结果，不是本次渲染的旧快照 */
-  function handleAdd(text: string) {
+  // W14 任务 4：回调用 useCallback 固定引用，否则每次渲染都是新函数，
+  // 传给 memo(TodoItem) 的 onToggle/onDelete 引用变了，memo 会被打穿（课件 S13/S15）。
+  const handleAdd = useCallback((text: string) => {
     setTodos((prev) => addTodoState(prev, text));
-  }
+  }, []);
 
-  function handleToggle(id: number) {
+  const handleToggle = useCallback((id: number) => {
     setTodos((prev) => toggleTodoState(prev, id));
-  }
+  }, []);
 
-  function handleDelete(id: number) {
+  const handleDelete = useCallback((id: number) => {
     setTodos((prev) => removeTodoState(prev, id));
-  }
+  }, []);
 
-  function handleEdit(id: number) {
+  const handleEdit = useCallback((id: number) => {
     const current = todos.find((todo) => todo.id === id);
     const next = window.prompt('修改任务', current !== undefined ? current.text : '');
     if (next === null) return; // 点取消：不改 State
     setTodos((prev) => updateTodoState(prev, id, next));
-  }
+  }, [todos]);
 
   // 功能点 2：拖拽重排走不可变纯函数，函数式更新保证拿到上一步结果
-  function handleReorder(fromId: number, toId: number) {
+  const handleReorder = useCallback((fromId: number, toId: number) => {
     setTodos((prev) => reorderTodos(prev, fromId, toId));
-  }
+  }, []);
 
-  // 先按状态筛选，再按关键字过滤；关键字只在视图层生效，todos 原样不动
-  const filteredTodos = getShownTodos(todos, filter);
-  const shownTodos = filterTodosByKeyword(filteredTodos, search.keyword);
-  const stats = getViewStats(todos, shownTodos);
+  // 先按状态筛选，再按关键字过滤；关键字只在视图层生效，todos 原样不动。
+  // W14 任务 4：派生数据用 useMemo 缓存，todos/filter/keyword 未变就不重算（课件 S14）。
+  const shownTodos = useMemo(() => {
+    const filtered = getShownTodos(todos, filter);
+    return filterTodosByKeyword(filtered, search.keyword);
+  }, [todos, filter, search.keyword]);
+  const stats = useMemo(() => getViewStats(todos, shownTodos), [todos, shownTodos]);
 
   return (
     <main className={`todo-app theme-${theme}`} data-theme={theme}>

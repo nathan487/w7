@@ -14,6 +14,10 @@ const read = (relativePath: string): string =>
 
 const hookSource = () => read('src/hooks/useTodos.ts');
 
+/** 剥掉块注释与行注释：审查的是「代码里有没有用 Date.now」，注释里提到不算 */
+const codeOnly = (src: string): string =>
+  src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+
 test('AI 初版靶子：Date.now 造 id、操作函数无 useCallback（审查证据）', () => {
   const ai = read('materials/useTodos.aiDraft.ts');
   expect(ai).toContain('id: Date.now()');
@@ -29,7 +33,7 @@ test('项目已有 createId：同一毫秒连续造 id 也不撞号', async () =
 });
 
 test('修复后 useTodos 用 createId 而非 Date.now', () => {
-  const src = hookSource();
+  const src = codeOnly(hookSource());
   expect(src).toContain('createId()');
   expect(src).not.toContain('Date.now()');
 });
