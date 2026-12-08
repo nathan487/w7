@@ -8,14 +8,21 @@
  * 路由切走时本页连同 TodoApp 一起卸载：useState 重置、useEffect 重跑，
  * 再回来靠 localStorage 惰性初始化恢复数据（课件 S9 的提示）。
  */
+import { HookTodosDemo } from '../components/HookTodosDemo';
 import { SiteNav } from '../components/SiteNav';
 import TodoApp from '../components/TodoApp';
+import { useTodos } from '../hooks/useTodos';
 
 export default function TodoPage() {
+  // W14：与 ArchivePage 调用同一个 Hook，但这里是独立的 useState 实例（任务 A）。
+  // 原有 TodoApp（含 localStorage 持久化）一行不改，演示区只做纯内存验证。
+  const hook = useTodos([{ id: 1, text: '任务A', completed: false }]);
+
   return (
     <div className="page page--todo">
       <SiteNav />
       <TodoApp />
+      <HookTodosDemo label="TodoPage" hook={hook} />
     </div>
   );
 }
