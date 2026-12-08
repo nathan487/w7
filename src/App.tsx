@@ -7,6 +7,7 @@
  * BrowserRouter 包裹 Routes，兜底路由 path="*" 必须放最后。
  */
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import ArchivePage from './pages/ArchivePage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import TodoPage from './pages/TodoPage';
@@ -17,6 +18,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/todos" element={<TodoPage />} />
+        <Route path="/archive" element={<ArchivePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

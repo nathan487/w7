@@ -26,6 +26,9 @@ export function SiteNav() {
         <NavLink to="/todos" className={navClass}>
           Todo
         </NavLink>
+        <NavLink to="/archive" className={navClass}>
+          Archive
+        </NavLink>
       </div>
     </nav>
   );
