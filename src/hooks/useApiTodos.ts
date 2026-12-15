@@ -49,6 +49,9 @@ export function useApiTodos(fail?: FetchOptions['fail']): UseApiTodosResult {
 
   // 请求序号：即使 abort 因浏览器差异没抛 AbortError，旧响应也不会覆盖新数据（课件 S21）
   const requestId = useRef(0);
+  // 防重复的同步锁：submitting 是 state，同一次事件循环里两次点击读到的都是旧值，
+  // 挡不住连续点击；用 ref 立即上锁才是真的「只发一次」（disabled 只是 UI 层，课件 S28）
+  const submittingRef = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -85,15 +88,17 @@ export function useApiTodos(fail?: FetchOptions['fail']): UseApiTodosResult {
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
 
   const add = useCallback(async (text: string) => {
-    if (submitting) return; // disabled 只是 UI 层；这里再挡一次重复提交
+    if (submittingRef.current) return; // ref 同步上锁：挡住同一轮事件里的第二次点击
+    submittingRef.current = true;
     setSubmitting(true);
     try {
       const created = await createTodo(text);
       setTodos((prev) => [...prev, created]); // POST 成功后本地追加，不依赖 useEffect 重拉（课件 S29）
     } finally {
+      submittingRef.current = false;
       setSubmitting(false);
     }
-  }, [submitting]);
+  }, []);
 
   const toggle = useCallback(async (id: number, completed: boolean) => {
     try {

@@ -79,6 +79,13 @@ test('提交按钮防重复：submitting + disabled，状态独立于 loading', 
   expect(hook).toContain('setSubmitting(true)');
 });
 
+test('防重复用同步 ref 锁，不用会被批处理的 state 挡连续点击（浏览器实测踩坑）', () => {
+  const hook = codeOnly(read('src/hooks/useApiTodos.ts'));
+  expect(hook).toContain('submittingRef');
+  expect(hook).toContain('submittingRef.current = true');
+  expect(hook).toContain('if (submittingRef.current) return');
+});
+
 test('DELETE 204 不解析 JSON；生产配置含 SPA fallback 与同源 /api', () => {
   const api = codeOnly(read('src/api/todos.ts'));
   expect(api).toContain('deleteTodo');
