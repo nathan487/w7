@@ -8,6 +8,7 @@
  * 路由切走时本页连同 TodoApp 一起卸载：useState 重置、useEffect 重跑，
  * 再回来靠 localStorage 惰性初始化恢复数据（课件 S9 的提示）。
  */
+import { ApiTodoPanel } from '../components/ApiTodoPanel';
 import { HookTodosDemo } from '../components/HookTodosDemo';
 import { SiteNav } from '../components/SiteNav';
 import TodoApp from '../components/TodoApp';
@@ -23,6 +24,8 @@ export default function TodoPage() {
       <SiteNav />
       <TodoApp />
       <HookTodosDemo label="TodoPage" hook={hook} />
+      {/* W15：API 驱动面板与原有 TodoApp 并存，各自独立数据源（课件 S23） */}
+      <ApiTodoPanel />
     </div>
   );
 }
