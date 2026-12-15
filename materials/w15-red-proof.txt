@@ -1,0 +1,11 @@
+ [31m❯[39m tests/w15Review.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m7 failed[39m[2m)[22m[90m 80[2mms[22m[39m
+[31m   [31m×[31m HTTP 500 必须抛 http 类错误，而不是当成成功（课件 S11）[90m 50[2mms[22m[31m[39m
+[31m   [31m×[31m HTTP 200 但结构不符必须抛 parse 类错误（课件 S13）[90m 6[2mms[22m[31m[39m
+[31m   [31m×[31m classifyError 把 AbortError 单独归类，不当成请求失败（课件 S18）[90m 8[2mms[22m[31m[39m
+[31m   [31m×[31m 客户端主动取消不写 error：Hook 源码含 aborted 判断与 finally 收尾[90m 2[2mms[22m[31m[39m
+[31m   [31m×[31m todos 与 stats 用两个独立 Hook，各自有 loading/error（课件 S23）[90m 1[2mms[22m[31m[39m
+[31m   [31m×[31m 提交按钮防重复：submitting + disabled，状态独立于 loading[90m 1[2mms[22m[31m[39m
+[31m   [31m×[31m DELETE 204 不解析 JSON；生产配置含 SPA fallback 与同源 /api[90m 5[2mms[22m[31m[39m
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 7 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m10 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m74 passed[39m[22m[90m (81)[39m

@@ -17,7 +17,9 @@
     "verify:w12": "node scripts/w12-verify.mjs",
     "audit:dom": "node scripts/source-audit.mjs",
     "verify:w13": "node scripts/w13-verify.mjs",
-    "verify:w14": "node scripts/w14-verify.mjs"
+    "verify:w14": "node scripts/w14-verify.mjs",
+    "verify:w15": "node scripts/w15-verify.mjs",
+    "start": "node server/index.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
